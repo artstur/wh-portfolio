@@ -1,0 +1,144 @@
+{
+  "locale": "zh-CN",
+  "siteTitle": "光映基金会 — 摄影九十年",
+  "siteDescription": "WH 主页与工作履历时间线。",
+  "brand": {
+    "name": "光映基金会",
+    "tagline": "摄影档案\n1936 – 2026",
+    "logoAria": "光映基金会 — 主页"
+  },
+  "fonts": {
+    "display": "'Fraunces', Georgia, 'Times New Roman', serif",
+    "body": "'Archivo', 'Helvetica Neue', Arial, sans-serif"
+  },
+  "theme": {
+    "canvas": "#ede7da",
+    "ink": "#23201a",
+    "inkSoft": "#454031",
+    "muted": "#6e6350",
+    "faint": "#a79b85",
+    "pillText": "#f7f2e6",
+    "slate": "#8a5a2b",
+    "glass": "#f4eee080",
+    "cardGlass": "#f6f1e680",
+    "light": "#fbf8f0",
+    "lightGlass": "#fbf8f080"
+  },
+  "mesh": {
+    "animated": true,
+    "opacity": 0.62,
+    "grain": true,
+    "blobs": [
+      {
+        "color": "#D9B98C",
+        "bottom": "68%",
+        "left": "-12%"
+      },
+      {
+        "color": "#D0A075",
+        "bottom": "78%",
+        "left": "22%"
+      },
+      {
+        "color": "#B5B48E",
+        "bottom": "64%",
+        "left": "58%"
+      },
+      {
+        "color": "#D3AA8D",
+        "bottom": "72%",
+        "left": "84%"
+      },
+      {
+        "color": "#8B9091",
+        "bottom": "-160px",
+        "left": "88%"
+      }
+    ]
+  },
+  "nav": {
+    "ctaLabel": "基金会",
+    "ctaHref": "https://example.org/",
+    "ctaAria": "基金会 — 外部链接"
+  },
+  "motion": {
+    "stageStagger": true,
+    "dotPulse": true,
+    "cardParallax": true,
+    "spineGlint": true,
+    "cardSheen": true
+  },
+  "cover": {
+    "topWord": "九十年",
+    "bottomWord": "开放档案",
+    "chips": true,
+    "chipCount": 12,
+    "arcField": true,
+    "plates": [
+      {
+        "src": "archive/media/ev-1939.jpg",
+        "alt": "铁与玻璃屋顶下的火车站台"
+      },
+      {
+        "src": "archive/media/ev-1954.jpg",
+        "alt": "一盒盒黑白老照片和几本相册"
+      },
+      {
+        "src": "archive/media/ev-1971.jpg",
+        "alt": "老式教室里的老师和孩子们"
+      },
+      {
+        "src": "archive/media/ev-1995.jpg",
+        "alt": "一面墙，密密麻麻挂满镶框照片"
+      },
+      {
+        "src": "archive/media/ev-2016.jpg",
+        "alt": "质朴的工作室内部，光影交错"
+      }
+    ]
+  },
+  "copy": {
+    "skipLink": "跳至内容",
+    "backLabel": "返回",
+    "backAria": "返回上一页",
+    "a11y": {
+      "cornerNav": "四角与中央导航",
+      "topLeft": "左上",
+      "topCenter": "中上",
+      "topRight": "右上",
+      "bottomCenter": "中下"
+    },
+    "cover": {
+      "introLabel": "简介",
+      "introCloseAria": "关闭简介",
+      "introTitle": "光映基金会九十年",
+      "introYears": "1936 – 2026",
+      "introBody": [
+        "它始于一间书店楼上借来的房间，如今已是本地区最具影响力的摄影档案机构之一，却依旧安静：九十年的底片、账本、书信，和一个固执的信念——一座城市会在照片里记住自己。",
+        "本站是周年纪念卷的阅览室。你也可以查看「我的工作方式」和「我的工作经历」。"
+      ]
+    },
+    "hub": {
+      "dragHint": "拖动",
+      "openLabel": "打开"
+    },
+    "storia": {
+      "prevLabel": "上一个",
+      "nextLabel": "下一个",
+      "discoverLabel": "探索",
+      "regionAria": "时间轴导航",
+      "sliderAria": "时间轴滑块",
+      "prevAria": "上一个事件",
+      "nextAria": "下一个事件"
+    },
+    "notFound": {
+      "heading": "找不到页面",
+      "body": "您要找的页面不存在，或已被移往别处。"
+    },
+    "errors": {
+      "configTitle": "配置错误",
+      "missingCategory": "这个主题不存在。",
+      "missingEvent": "这个事件已不存在。"
+    }
+  }
+}

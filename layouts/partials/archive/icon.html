@@ -1,0 +1,11 @@
+{{ $directions := dict
+  "right" "M4.58 11h12.83M17.42 11L11 4.58M17.42 11L11 17.42"
+  "left" "M11 17.42L4.58 11M4.58 11L11 4.58M4.58 11h12.83"
+  "external" "M6.42 7.02h9.16M15.58 7.02v9.16M15.58 7.02l-9.16 9.16"
+  "up" "M11 17.42V4.58M11 4.58L4.58 11M11 4.58L17.42 11"
+  "down" "M11 4.58v12.84M11 17.42L4.58 11M11 17.42L17.42 11" }}
+{{ with index $directions . }}
+<svg class="icon" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+  <path d="{{ . }}" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+{{ end }}

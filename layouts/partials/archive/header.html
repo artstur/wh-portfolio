@@ -1,0 +1,68 @@
+{{ $archive := hugo.Data.archive }}
+{{ $page := .page }}
+{{ $cover := eq $page "cover" }}
+{{ $copy := $archive.copy }}
+<nav class="corner-nav{{ if $cover }} is-cover{{ end }}" aria-label="{{ $copy.a11y.cornerNav }}">
+  <ul class="nav-list top-left" role="list" aria-label="{{ $copy.a11y.topLeft }}">
+    <li>
+      <a class="nav-logo" href="{{ site.Home.RelPermalink }}" aria-label="{{ $archive.brand.logoAria }}">
+        <svg class="logo-mark" viewBox="0 0 48 32" fill="none" aria-hidden="true">
+          <circle cx="14" cy="16" r="11" stroke="currentColor" stroke-width="2"/>
+          <path d="M28 27V5l16 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="logo-words">
+          <span class="logo-name">{{ $archive.brand.name }}</span>
+          <span class="logo-tagline">{{ $archive.brand.tagline }}</span>
+        </span>
+      </a>
+    </li>
+  </ul>
+  <ul class="nav-list top-center" role="list" aria-label="{{ $copy.a11y.topCenter }}">
+    <li>
+      {{ if $cover }}
+        <span class="cover-masthead-caption">{{ $copy.cover.introTitle }}</span>
+      {{ else }}
+        <div class="nav-index-wrap" data-visibility="base">{{ partial "archive/index-nav.html" $page }}</div>
+      {{ end }}
+    </li>
+  </ul>
+  <ul class="nav-list top-right" role="list" aria-label="{{ $copy.a11y.topRight }}">
+    <li class="nav-item">
+      <a class="pill-link is-base" data-visibility="base" href="{{ $archive.nav.ctaHref }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $archive.nav.ctaAria }}">
+        <span class="pill-text"><span>{{ $archive.nav.ctaLabel }}</span>{{ partial "archive/icon.html" "external" }}</span>
+      </a>
+    </li>
+  </ul>
+  <ul class="nav-list bottom-center" role="list" aria-label="{{ $copy.a11y.bottomCenter }}">
+    {{ if eq $page "temi" }}
+      <li class="toolbar-list" hidden>
+        <div class="toolbar cc-temi">
+          <div class="toolbar_temi">
+            <div class="timeline cc-temi" aria-hidden="true">
+              {{ range seq 65 }}<div class="marker{{ if eq . 1 }} active{{ else if eq . 2 }} semi-active{{ end }}"></div>{{ end }}
+            </div>
+            <div class="temi-drag-wrap">
+              <div class="scroller cc-temi">
+                <div class="pill-text cc-drag">
+                  {{ partial "archive/drag-icon.html" "left" }}
+                  <span class="is-drag">{{ $copy.hub.dragHint }}</span>
+                  {{ partial "archive/drag-icon.html" "right" }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+    {{ end }}
+    {{ if not $cover }}
+    <li class="mobile-bar">
+        {{ $back := cond (or (eq $page "temi") (eq $page "storia")) "" (cond (eq $page "event") "story/" "themes/") }}
+        {{ if eq $page "event" }}{{ $back = printf "story/#%s" .context.File.ContentBaseName }}{{ end }}
+        <a class="pill-circle nav-back-square" href="{{ $back | relURL }}" aria-label="{{ $copy.backAria }}"{{ if ne $page "event" }} data-archive-back{{ end }}>
+          {{ partial "archive/icon.html" "left" }}
+        </a>
+        <div class="nav-index-wrap is-btm">{{ partial "archive/index-nav.html" $page }}</div>
+    </li>
+    {{ end }}
+  </ul>
+</nav>

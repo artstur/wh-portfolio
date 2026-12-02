@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "zh-cn" }}">
+  {{ $archivePage := .Params.archive_page | default (cond (eq .Kind "404") "other" "") }}
+  {{ $mainID := cond (ne $archivePage "") "main" "main-content" }}
+  {{ partial "head.html" (dict "page" . "archive" $archivePage) }}
+  <body{{ with $archivePage }} data-page="{{ . }}"{{ end }}>
+    {{ if $archivePage }}
+      <a class="skip-link" href="#{{ $mainID }}">{{ hugo.Data.archive.copy.skipLink }}</a>
+      {{ partial "archive/background.html" . }}
+      {{ partial "archive/header.html" (dict "page" $archivePage "context" .) }}
+    {{ else }}
+      <a class="skip-link" href="#{{ $mainID }}">跳到主要内容</a>
+      <div class="site-frame">
+    {{ end }}
+    <main id="{{ $mainID }}"{{ if $archivePage }} class="main-wrapper"{{ end }} tabindex="-1">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ if $archivePage }}
+      {{ $script := resources.Get "js/archive.js" | minify | fingerprint }}
+      <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+    {{ else }}
+      {{ partial "footer.html" . }}
+      </div>
+    {{ end }}
+  </body>
+</html>

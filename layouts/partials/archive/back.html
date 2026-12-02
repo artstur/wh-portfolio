@@ -1,0 +1,3 @@
+<a class="pill-link pill-back" href="{{ .href | relURL }}" aria-label="{{ hugo.Data.archive.copy.backAria }}" {{ if .history }}data-archive-back{{ end }}>
+  <span class="pill-text">{{ partial "archive/icon.html" "left" }}<span>{{ hugo.Data.archive.copy.backLabel }}</span></span>
+</a>

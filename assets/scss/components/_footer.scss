@@ -1,0 +1,15 @@
+.site-footer {
+  padding-block: 35px;
+}
+
+.site-footer-copyright {
+  margin: 0;
+  color: #646569;
+  font-family: "Josefin Sans", $body-font;
+  line-height: 1.5;
+  text-align: center;
+
+  a {
+    color: inherit;
+  }
+}

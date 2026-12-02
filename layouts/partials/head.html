@@ -1,0 +1,36 @@
+{{ $page := .page }}
+{{ $archive := hugo.Data.archive }}
+{{ $description := $page.Description | default site.Params.description }}
+{{ $title := $page.Title | plainify }}
+{{ if and .archive (not (eq $page.Kind "404")) }}
+  {{ $description = $page.Description | default $archive.siteDescription }}
+  {{ if $page.IsHome }}{{ $title = $archive.siteTitle }}{{ end }}
+{{ end }}
+<head>
+  <meta charset="utf-8">
+  <title>{{ $title }}{{ if not $page.IsHome }} · {{ site.Title }}{{ end }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ $description }}">
+  {{ if ne $page.Kind "404" }}<link rel="canonical" href="{{ $page.Permalink }}">{{ end }}
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ $page.Permalink }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:type" content="{{ cond $page.IsPage "article" "website" }}">
+  {{ hugo.Generator }}
+  {{ if .archive }}
+    <meta name="theme-color" content="#e4e6e7">
+    <meta name="color-scheme" content="light">
+    <link rel="preload" href="{{ "archive/fonts/archivo-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+    {{ $style := resources.Get "css/archive.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+    <link rel="icon" href="{{ "archive/media/favicon.svg" | relURL }}" type="image/svg+xml">
+  {{ else }}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Josefin+Sans&family=Noto+Serif+SC:wght@500;600;700&display=swap">
+    {{ $style := resources.Get "scss/style.scss" | css.Sass | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+    <link rel="icon" href="{{ site.Params.favicon | relURL }}" type="image/svg+xml">
+  {{ end }}
+</head>

@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="section cc-event">
+  <div class="event-back">
+    {{ partial "archive/back.html" (dict "href" (printf "story/#%s" .File.ContentBaseName)) }}
+  </div>
+  <div class="container is-event">
+    <div class="event_layout-grid">
+      <div class="event_left-col">
+        <h1 class="event_title">{{ .Title }}</h1>
+      </div>
+      {{ with .Content }}
+        <div class="event_right-col">
+          <div class="event-rich-text">{{ . }}</div>
+        </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

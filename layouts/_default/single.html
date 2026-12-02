@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="container site-page">
+  <a class="text-link site-page-back" href="{{ site.Home.RelPermalink }}"><span aria-hidden="true">←</span> 返回首页</a>
+  <header class="site-page-header">
+    <h1>{{ .Title }}</h1>
+  </header>
+  {{ with .Content }}
+    <div class="site-page-content">{{ . }}</div>
+  {{ end }}
+</article>
+{{ end }}

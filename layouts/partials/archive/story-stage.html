@@ -1,0 +1,25 @@
+{{ $event := .event }}
+{{ $ordinal := printf "%02d/%02d" (add .index 1) .count }}
+{{ $archive := hugo.Data.archive }}
+{{ $date := $event.Params.date_label }}
+{{ $showDate := and $date (ne $date $event.Title) }}
+<div class="storia-stage_inner{{ if $archive.motion.stageStagger }} is-in{{ end }}"{{ if $showDate }} data-story-date="{{ $date }}"{{ end }}>
+  <div class="stage-text">
+    <p class="stage-eyebrow stage-block" style="--i: 0">{{ if $showDate }}{{ $date }} {{ end }}<span class="stage-ordinal">{{ if $showDate }}— {{ end }}No. {{ $ordinal }}</span></p>
+    <h1 class="stage-title stage-block" style="--i: 1">{{ $event.Title }}</h1>
+    {{ with $event.Params.category }}
+      <p class="stage-cat stage-block" style="--i: 2">{{ with site.GetPage (printf "/category/%s" .) }}{{ .Title }}{{ else }}{{ $event.Params.category }}{{ end }}</p>
+    {{ end }}
+    <p class="stage-cta stage-block" style="--i: 3">
+      <a class="pill-link" href="{{ $event.RelPermalink }}">
+        <span class="pill-text">{{ $archive.copy.storia.discoverLabel }}</span>
+      </a>
+    </p>
+  </div>
+  {{ with $event.Params.image }}
+    <figure class="stage-plate stage-block" style="--i: 4">
+      <img src="{{ .src | relURL }}" alt="{{ .alt }}" draggable="false">
+      <figcaption>图版 {{ $ordinal }} — {{ $event.Params.year }}</figcaption>
+    </figure>
+  {{ end }}
+</div>

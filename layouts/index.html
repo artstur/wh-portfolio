@@ -1,0 +1,84 @@
+{{ define "main" }}
+{{ $archive := hugo.Data.archive }}
+{{ $cover := $archive.cover }}
+{{ $intro := $archive.copy.cover }}
+{{ $themes := site.GetPage "/themes" }}
+{{ $story := site.GetPage "/story" }}
+{{ $events := sort (where site.RegularPages "Type" "event") "Params.year" }}
+
+<section class="section cc-cover" data-archive-cover>
+  {{ if $cover.arcField }}
+  <canvas class="cover-arcfield" data-ink="{{ $archive.theme.ink }}" data-slate="{{ $archive.theme.slate }}" aria-hidden="true"></canvas>
+  {{ end }}
+
+  {{ if $cover.chips }}
+  {{ with first (int $cover.chipCount) $events }}
+  <div class="cover-chips" style="visibility:hidden" aria-hidden="true">
+    {{ range . }}
+    {{ $date := .Params.date_label | default .Params.year | string }}
+    <span class="cover-chip">
+      <span class="cover-chip-year">{{ $date }}</span>
+      {{ if ne .Title $date }}
+      <span class="cover-chip-title">{{ .Title }}</span>
+      {{ end }}
+    </span>
+    {{ end }}
+  </div>
+  {{ end }}
+  {{ end }}
+
+  <div class="cover-headline" role="heading" aria-level="1">
+    <span class="cover-headline-line">{{ $cover.topWord }}</span>
+    <span class="cover-headline-line">{{ $cover.bottomWord }}</span>
+  </div>
+
+  {{ with $cover.plates }}
+  {{ $current := index . 0 }}
+  {{ $previous := index . (sub (len .) 1) }}
+  <figure class="cover-plate" aria-hidden="true">
+    <div class="cover-plate-frame">
+      <img class="cover-plate-img is-under" src="{{ $previous.src | relURL }}" alt="">
+      <img class="cover-plate-img" src="{{ $current.src | relURL }}" alt="">
+    </div>
+    <template data-cover-slides>
+      {{ range . }}
+      <span data-src="{{ .src | relURL }}"></span>
+      {{ end }}
+    </template>
+  </figure>
+  {{ end }}
+
+  <div data-cover-intro style="height:100%">
+    <nav class="cover-index" aria-label="{{ $themes.Title }} / {{ $story.Title }} / {{ $intro.introLabel }}">
+      <a class="cover-index-row" style="--i:0" href="{{ $themes.RelPermalink }}">
+        <span class="cover-index-no" aria-hidden="true">01</span>
+        <span class="cover-index-label">{{ $themes.Title }}</span>
+        <span class="cover-index-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="cover-index-row" style="--i:1" href="{{ $story.RelPermalink }}">
+        <span class="cover-index-no" aria-hidden="true">02</span>
+        <span class="cover-index-label">{{ $story.Title }}</span>
+        <span class="cover-index-arrow" aria-hidden="true">→</span>
+      </a>
+      <button class="cover-index-row is-meta" style="--i:2" type="button" aria-expanded="false" aria-controls="cover-intro-card" data-intro-close="{{ $intro.introCloseAria }}">
+        <span class="cover-index-meta-label">{{ $intro.introLabel }}</span>
+        <span class="cover-index-arrow" aria-hidden="true">≡</span>
+      </button>
+    </nav>
+
+    <div class="cover-intro-backdrop" hidden style="display:none">
+      <div id="cover-intro-card" class="cover-intro-card" tabindex="-1">
+        <h2 class="cover-intro-title" id="cover-intro-title">{{ $intro.introTitle }}</h2>
+        <p class="cover-intro-years">{{ $intro.introYears }}</p>
+        {{ range $intro.introBody }}
+        <p class="cover-intro-p">{{ . }}</p>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ with resources.Get "js/archive-cover.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}
+{{ end }}

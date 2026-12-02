@@ -1,0 +1,8 @@
+baseURL = "https://wenhao.sh/"
+locale = "zh-cn"
+title = "WH"
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  favicon = "images/favicon.svg"
+  description = "工作方式：AI 协作与团队协作。"
