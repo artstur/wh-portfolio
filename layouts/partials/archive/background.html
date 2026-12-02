@@ -1,4 +1,6 @@
 {{ $archive := hugo.Data.archive }}
+{{ $photo := "" }}
+{{ if eq .Params.archive_page "cover" }}{{ $photo = $archive.cover.background }}{{ end }}
 {{ $gradients := slice }}
 {{ range $archive.mesh.blobs }}
   {{ $gradient := printf "radial-gradient(ellipse 17.5%% 17.5%% at calc(%s + 17.5%%) calc(82.5%% - %s), %s 0%%, transparent 100%%)" .left .bottom .color }}
@@ -6,5 +8,5 @@
 {{ end }}
 {{ $fallback := printf "background-image: %s; opacity: %v;" (delimit $gradients ", ") $archive.mesh.opacity }}
 <div class="mesh-bg mesh-bg--fallback" aria-hidden="true" {{ printf "style=%q" $fallback | safeHTMLAttr }}></div>
-<canvas class="mesh-bg" aria-hidden="true" data-archive-mesh="{{ $archive.mesh | jsonify }}" data-canvas-color="{{ $archive.theme.canvas }}"></canvas>
+<canvas class="mesh-bg" aria-hidden="true" data-archive-mesh="{{ $archive.mesh | jsonify }}" data-canvas-color="{{ $archive.theme.canvas }}"{{ with $photo }} data-archive-photo="{{ . | relURL }}"{{ end }}></canvas>
 <div class="grid-lines" aria-hidden="true">{{ range seq 12 }}<i></i>{{ end }}</div>

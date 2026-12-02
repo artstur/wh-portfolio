@@ -57,9 +57,9 @@
     ]
   },
   "nav": {
-    "ctaLabel": "基金会",
+    "ctaLabel": "与我联系",
     "ctaHref": "https://example.org/",
-    "ctaAria": "基金会 — 外部链接"
+    "ctaAria": "与我联系 — 外部链接"
   },
   "motion": {
     "stageStagger": true,
@@ -74,6 +74,7 @@
     "chips": true,
     "chipCount": 12,
     "arcField": true,
+    "background": "archive/media/cover-background.jpg",
     "plates": [
       {
         "src": "archive/media/ev-1939.jpg",

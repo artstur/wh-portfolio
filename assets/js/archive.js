@@ -9,8 +9,13 @@
     const brush = texture.getContext("2d");
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const textureScale = 6;
+    const photoFadeDuration = 700;
+    const photoOpacity = 0.85;
     let animation;
     let grainPattern;
+    let photo = null;
+    let photoFade = 0;
+    let photoStartedAt = 0;
 
     function length(value, extent) {
       return value.endsWith("%")
@@ -30,6 +35,23 @@
       }
       tileContext.putImageData(pixels, 0, 0);
       return context.createPattern(tile, "repeat");
+    }
+
+    function paintPhoto(width, height, time) {
+      // Cover the texture, then drift slowly so the background stays alive.
+      const scale = Math.max(width / photo.width, height / photo.height) * 1.12;
+      const drawWidth = photo.width * scale;
+      const drawHeight = photo.height * scale;
+      const drift = motion.matches ? 0 : Math.sin(time / 60000) * 0.02;
+      brush.globalAlpha = photoFade * photoOpacity;
+      brush.drawImage(
+        photo,
+        (width - drawWidth) / 2 + drift * width,
+        (height - drawHeight) / 2 + drift * height * 0.4,
+        drawWidth,
+        drawHeight,
+      );
+      brush.globalAlpha = 1;
     }
 
     function draw(time) {
@@ -71,6 +93,13 @@
         brush.fill();
       });
 
+      if (photo) {
+        photoFade = motion.matches
+          ? 1
+          : Math.min(1, (performance.now() - photoStartedAt) / photoFadeDuration);
+        paintPhoto(textureWidth, textureHeight, time);
+      }
+
       context.setTransform(density, 0, 0, density, 0, 0);
       context.imageSmoothingQuality = "high";
       context.filter = "blur(14px)";
@@ -95,8 +124,22 @@
       if (mesh.animated && !motion.matches) animation = requestAnimationFrame(animate);
     }
 
+    function loadPhoto() {
+      const source = canvas.dataset.archivePhoto;
+      if (!source) return;
+      const image = new Image();
+      image.decoding = "async";
+      image.addEventListener("load", () => {
+        photo = image;
+        photoStartedAt = performance.now();
+        refresh();
+      });
+      image.src = source;
+    }
+
     if (context && brush) {
       refresh();
+      loadPhoto();
       window.addEventListener("resize", refresh, { passive: true });
       motion.addEventListener("change", refresh);
     }

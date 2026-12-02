@@ -10,10 +10,12 @@
           <circle cx="14" cy="16" r="11" stroke="currentColor" stroke-width="2"/>
           <path d="M28 27V5l16 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
+        {{ if not $cover }}
         <span class="logo-words">
           <span class="logo-name">{{ $archive.brand.name }}</span>
           <span class="logo-tagline">{{ $archive.brand.tagline }}</span>
         </span>
+        {{ end }}
       </a>
     </li>
   </ul>
