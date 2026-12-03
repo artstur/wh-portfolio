@@ -1,0 +1,18 @@
+{{ define "main" }}
+  {{ $page := . }}
+  {{ $siblings := $page.Parent.RegularPages.ByWeight }}
+  {{ $index := -1 }}
+  {{ range $i, $sibling := $siblings }}
+    {{ if eq $sibling.RelPermalink $page.RelPermalink }}{{ $index = $i }}{{ end }}
+  {{ end }}
+  {{ $prev := "" }}
+  {{ $next := "" }}
+  {{ if gt $index 0 }}{{ $prev = index $siblings (sub $index 1) }}{{ end }}
+  {{ if and (ge $index 0) (lt $index (sub (len $siblings) 1)) }}{{ $next = index $siblings (add $index 1) }}{{ end }}
+  {{ partial "article.html" (dict
+      "page" $page
+      "back" ($page.Params.back | default $page.Parent.RelPermalink)
+      "eyebrow" $page.Parent.Title
+      "prev" $prev
+      "next" $next) }}
+{{ end }}

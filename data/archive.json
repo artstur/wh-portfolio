@@ -50,6 +50,12 @@
       }
     ]
   },
+  "meshArticle": {
+    "animated": false,
+    "opacity": 0.42,
+    "grain": true,
+    "blobs": []
+  },
   "motion": {
     "stageStagger": true,
     "dotPulse": true,

@@ -1,0 +1,45 @@
+{{- $page := .page -}}
+{{- $toc := printf "%s" $page.TableOfContents -}}
+{{- $tocItems := strings.Count "<li>" $toc -}}
+{{- $tocList := $toc | strings.TrimPrefix "<nav id=\"TableOfContents\">" | strings.TrimSuffix "</nav>" -}}
+<section class="section cc-article">
+  <div class="article-back">
+    {{ partial "archive/back.html" (dict "href" .back) }}
+  </div>
+  <div class="container is-article">
+    <header class="article-header">
+      {{ with .eyebrow }}<p class="article-eyebrow">{{ . }}</p>{{ end }}
+      <h1 class="article-title">{{ $page.Title }}</h1>
+      {{ with $page.Description }}<p class="article-lede">{{ . }}</p>{{ end }}
+    </header>
+    {{ if ge $tocItems 2 }}
+      <nav class="article-toc" aria-label="目录" data-article-toc>
+        <p class="article-toc-label">目录</p>
+        {{ $tocList | safeHTML }}
+      </nav>
+    {{ end }}
+    <div class="article-body" data-article-body>{{ $page.Content }}</div>
+    {{ if or .prev .next }}
+      <nav class="article-pager" aria-label="上下篇">
+        {{ with .prev }}
+          <a class="event-next-plate" href="{{ .RelPermalink }}" rel="prev">
+            <span class="next-plate-meta">
+              <span class="next-plate-year">上一篇</span>
+              <span class="next-plate-title">{{ .Title }}</span>
+            </span>
+          </a>
+        {{ end }}
+        {{ with .next }}
+          <a class="event-next-plate" href="{{ .RelPermalink }}" rel="next">
+            <span class="next-plate-meta">
+              <span class="next-plate-year">下一篇</span>
+              <span class="next-plate-title">{{ .Title }}</span>
+            </span>
+          </a>
+        {{ end }}
+      </nav>
+    {{ end }}
+  </div>
+</section>
+{{ $script := resources.Get "js/article.js" | minify | fingerprint }}
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
