@@ -16,14 +16,6 @@
     font-size: clamp(2rem, 5vw, 3.5rem);
     letter-spacing: -0.035em;
   }
-
-  p {
-    margin: 12px 0 0;
-  }
-
-  .site-label {
-    margin: 0 0 10px;
-  }
 }
 
 .site-page-content {
@@ -37,7 +29,75 @@
     font-size: clamp(1.3rem, 3vw, 1.65rem);
   }
 
+  h3 {
+    margin: 28px 0 10px;
+    font-size: clamp(1.1rem, 2.4vw, 1.25rem);
+  }
+
+  h2:first-child,
+  h3:first-child {
+    margin-top: 0;
+  }
+
   p {
     margin: 0 0 1em;
+  }
+
+  ul,
+  ol {
+    margin: 0 0 1em;
+    padding-left: 1.4em;
+  }
+
+  li {
+    margin-bottom: 0.4em;
+  }
+
+  li > ul,
+  li > ol {
+    margin: 0.4em 0 0;
+  }
+
+  blockquote {
+    margin: 0 0 1em;
+    padding-left: 1em;
+    border-left: 2px solid $line-color;
+    color: $muted-color;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  code {
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    background: rgba($text-color-dark, 0.06);
+    font-family: $mono-font;
+    font-size: 0.875em;
+  }
+
+  pre {
+    margin: 0 0 1.5em;
+    padding: 1em;
+    overflow-x: auto;
+    border-radius: 4px;
+    background: rgba($text-color-dark, 0.06);
+    line-height: 1.6;
+
+    code {
+      padding: 0;
+      background: none;
+    }
+  }
+
+  hr {
+    margin: 2em 0;
+    border: 0;
+    border-top: 1px solid $line-color;
   }
 }
