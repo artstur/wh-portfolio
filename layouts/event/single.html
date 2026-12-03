@@ -1,20 +1,19 @@
 {{ define "main" }}
-{{ $timeline := site.GetPage "/story" }}
-<section class="section cc-event">
-  <div class="event-back">
-    {{ partial "archive/back.html" (dict "href" (printf "%s#%s" $timeline.RelPermalink .File.ContentBaseName)) }}
-  </div>
-  <div class="container is-event">
-    <div class="event_layout-grid">
-      <div class="event_left-col">
-        <h1 class="event_title">{{ .Title }}</h1>
-      </div>
-      {{ with .Content }}
-        <div class="event_right-col">
-          <div class="event-rich-text">{{ . }}</div>
-        </div>
-      {{ end }}
-    </div>
-  </div>
-</section>
+  {{ $page := . }}
+  {{ $timeline := site.GetPage "/story" }}
+  {{ $events := sort (where site.RegularPages "Type" "event") "Params.year" }}
+  {{ $index := -1 }}
+  {{ range $i, $event := $events }}
+    {{ if eq $event.RelPermalink $page.RelPermalink }}{{ $index = $i }}{{ end }}
+  {{ end }}
+  {{ $prev := "" }}
+  {{ $next := "" }}
+  {{ if gt $index 0 }}{{ $prev = index $events (sub $index 1) }}{{ end }}
+  {{ if and (ge $index 0) (lt $index (sub (len $events) 1)) }}{{ $next = index $events (add $index 1) }}{{ end }}
+  {{ partial "article.html" (dict
+      "page" $page
+      "back" (printf "%s#%s" $timeline.RelPermalink $page.File.ContentBaseName)
+      "eyebrow" $timeline.Title
+      "prev" $prev
+      "next" $next) }}
 {{ end }}
