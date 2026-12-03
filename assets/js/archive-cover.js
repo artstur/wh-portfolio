@@ -17,8 +17,8 @@
     const bounds = cover.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
     const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    cover.style.setProperty("--cover-x", `${x * Math.min(7, bounds.width * 0.012)}px`);
-    cover.style.setProperty("--cover-y", `${y * 4}px`);
+    cover.style.setProperty("--cover-x", `${x * Math.min(12, bounds.width * 0.012)}px`);
+    cover.style.setProperty("--cover-y", `${y * Math.min(10, bounds.height * 0.012)}px`);
   }, { passive: true });
   cover.addEventListener("pointerleave", reset);
   parallax.addEventListener("change", reset);

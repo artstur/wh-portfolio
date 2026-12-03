@@ -1200,6 +1200,8 @@ body[data-page="cover"] {
   --slate: #f9ecbd;
   --pill-text-color: #213126;
   height: 100svh;
+  -webkit-user-select: none;
+  user-select: none;
 }
 body[data-page="cover"] main {
   height: 100svh;
@@ -1213,7 +1215,8 @@ body[data-page="cover"] main {
 }
 .cover-landscape,
 .cover-landscape img,
-.section.cc-cover::before {
+.section.cc-cover::before,
+.section.cc-cover::after {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1232,8 +1235,14 @@ body[data-page="cover"] main {
   content: "";
   z-index: -1;
   background:
+    linear-gradient(#101a141f, #101a141f),
     radial-gradient(ellipse 69% 53% at 8% 78%, #101a14a1 0%, #101a1452 48%, transparent 88%),
     linear-gradient(to top, #0f181368 0%, transparent 47%);
+}
+.section.cc-cover::after {
+  content: "";
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0.05'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 .cover-content {
   --cover-gutter: clamp(24px, 7.8vw, 132px);
@@ -1245,7 +1254,7 @@ body[data-page="cover"] main {
 .cover-title {
   max-width: 9em;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(40px, 4.8vw, 76px);
+  font-size: clamp(40px, 3.8vw, 60px);
   line-height: 1;
   letter-spacing: -0.045em;
   text-wrap: balance;
@@ -1306,7 +1315,9 @@ body[data-page="cover"] main {
     object-position: 62% 50%;
   }
   .section.cc-cover::before {
-    background: linear-gradient(to top, #111b14bd, #111b145e 38%, transparent 68%);
+    background:
+      linear-gradient(#101a141f, #101a141f),
+      linear-gradient(to top, #111b14bd, #111b145e 38%, transparent 68%);
   }
 }
 @media (max-height: 540px) {
@@ -1324,10 +1335,21 @@ body[data-page="cover"] main {
     transition: translate 1.2s var(--ease-soft);
   }
   .cover-landscape img {
-    animation: landscape-drift 24s ease-in-out infinite alternate;
+    animation: landscape-drift 16s ease-in-out infinite alternate;
   }
   .cover-index-arrow {
     transition: transform 0.2s ease;
+  }
+  .section.cc-cover::before {
+    animation: cover-shade 14s ease-in-out infinite alternate;
+  }
+}
+@keyframes cover-shade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.85;
   }
 }
 @keyframes landscape-drift {
