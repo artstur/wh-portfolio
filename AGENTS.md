@@ -81,16 +81,10 @@
 
 ### Git 历史约定
 
-- 整个仓库只保留一个 commit；后续改动一律 amend 到这个唯一 commit 上，不新增 commit：
-
-  ```sh
-  git add -A
-  git commit --amend -m "..."
-  ```
-
-- 提交信息沿用 Conventional Commits，例如 `fix(nav): ...`、`feat(resume): ...`；amend 时同步更新信息，让它覆盖当前仓库的整体状态。
-- 需要推送时使用 `git push --force-with-lease`，让远端同样保持单一 commit；不用 `git rebase -i`、squash 或新建分支绕开这条约定。
-- 只有被要求提交时才执行 amend；未经明确要求不推送、不部署。
+- 不再要求仓库只保留一个 commit；改动按 PR 交付：新建分支 → 提交 → 推送 → 开 PR → 评审合并。
+- 一个 PR 只做一件事；提交信息沿用 Conventional Commits，例如 `fix(nav): ...`、`feat(cover): ...`。
+- 更新自己的分支可以 `git push --force-with-lease`；不要对 `main` 强推。
+- 只有被要求时才提交；未经明确要求不推送、不部署。
 
 ### 完成前
 
