@@ -1,0 +1,39 @@
+{{ $archive := hugo.Data.archive }}
+{{ $page := .page }}
+{{ $copy := $archive.copy }}
+<nav class="corner-nav" aria-label="{{ $copy.a11y.cornerNav }}">
+  <ul class="nav-list bottom-center" role="list" aria-label="{{ $copy.a11y.bottomCenter }}">
+    {{ if eq $page "temi" }}
+      <li class="toolbar-list" hidden>
+        <div class="toolbar cc-temi">
+          <div class="toolbar_temi">
+            <div class="timeline cc-temi" aria-hidden="true">
+              {{ range seq 65 }}<div class="marker{{ if eq . 1 }} active{{ else if eq . 2 }} semi-active{{ end }}"></div>{{ end }}
+            </div>
+            <div class="temi-drag-wrap">
+              <div class="scroller cc-temi">
+                <div class="pill-text cc-drag">
+                  {{ partial "archive/drag-icon.html" "left" }}
+                  <span class="is-drag">{{ $copy.hub.dragHint }}</span>
+                  {{ partial "archive/drag-icon.html" "right" }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+    {{ end }}
+    <li class="archive-page-nav">
+        {{ $approach := site.GetPage "/approach" }}
+        {{ $back := cond (or (eq $page "temi") (eq $page "storia")) (site.Home.RelPermalink) $approach.RelPermalink }}
+        {{ if eq $page "event" }}
+          {{ $timeline := site.GetPage "/story" }}
+          {{ $back = printf "%s#%s" $timeline.RelPermalink .context.File.ContentBaseName }}
+        {{ end }}
+        <a class="pill-circle nav-back-square" href="{{ $back }}" aria-label="{{ $copy.backAria }}"{{ if ne $page "event" }} data-archive-back{{ end }}>
+          {{ partial "archive/icon.html" "left" }}
+        </a>
+        <div class="nav-index-wrap is-btm">{{ partial "archive/index-nav.html" $page }}</div>
+    </li>
+  </ul>
+</nav>

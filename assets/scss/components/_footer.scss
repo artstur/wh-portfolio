@@ -1,0 +1,39 @@
+.site-footer {
+  padding-block: 35px;
+}
+
+.site-footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 20px;
+
+  a {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+
+    &:hover {
+      opacity: 0.75;
+    }
+  }
+
+  img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+}
+
+.site-footer-copyright {
+  margin: 0;
+  color: #646569;
+  font-family: "Josefin Sans", $body-font;
+  line-height: 1.5;
+  text-align: center;
+
+  a {
+    color: inherit;
+  }
+}

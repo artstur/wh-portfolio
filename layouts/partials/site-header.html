@@ -1,0 +1,9 @@
+{{ $contact := site.GetPage "/contact" }}
+<header class="site-header">
+  {{ if not .IsHome }}
+  <a class="site-header-slogan" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Params.slogan }} — 返回首页"><span lang="en">{{ site.Params.slogan }}</span></a>
+  {{ end }}
+  <a class="site-header-contact" href="{{ $contact.RelPermalink }}"{{ if eq .RelPermalink $contact.RelPermalink }} aria-current="page"{{ end }}>
+    <span>{{ $contact.LinkTitle }}</span>{{ partial "archive/icon.html" "right" }}
+  </a>
+</header>

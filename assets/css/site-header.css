@@ -1,0 +1,108 @@
+@font-face {
+  font-family: Archivo;
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(../archive/fonts/archivo-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+.site-header {
+  --header-ink: #23201a;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  min-height: calc(40px + 2.2em);
+  padding-inline: 2em;
+  color: var(--header-ink);
+  background: #eee9e1;
+  border-bottom: 1px solid #23201a1a;
+  font: clamp(11px, 1.111vw, 21.333px) Archivo, "Helvetica Neue", Arial, sans-serif;
+}
+
+body[data-page] > .site-header {
+  position: fixed;
+  z-index: 998;
+  inset: 0 0 auto;
+}
+
+.site-header-slogan {
+  grid-column: 2;
+  margin: 0;
+  padding-inline: 0.5rem;
+  color: #6e6350;
+  font-size: clamp(0.875rem, 1.5vw, 1rem);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.site-header-contact {
+  grid-column: 3;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 40px;
+  padding-inline: 16px;
+  border: 1px solid #23201a52;
+  border-radius: 2px;
+  background: #fbf8f080;
+  color: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-header-contact .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.site-header-contact:hover,
+.site-header-contact:focus-visible {
+  color: #f7f2e6;
+  background: var(--header-ink);
+}
+
+body[data-page="cover"] > .site-header {
+  --header-ink: #293427;
+  background: transparent;
+  border-bottom: 0;
+  pointer-events: none;
+}
+
+body[data-page="cover"] .site-header-contact {
+  background: #f5f0e58c;
+  border-color: #3c48426e;
+  pointer-events: auto;
+}
+
+body[data-page="cover"] .site-header-contact:hover,
+body[data-page="cover"] .site-header-contact:focus-visible {
+  color: var(--header-ink);
+  background: #f8f4e8c9;
+}
+
+body[data-page="cover"] .site-header-contact:focus-visible {
+  outline-color: var(--header-ink);
+}
+
+@media (max-width: 767px) {
+  .site-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-inline: 1em;
+  }
+
+  .site-header-slogan {
+    grid-column: 1;
+  }
+
+  .site-header-contact {
+    grid-column: 2;
+  }
+}

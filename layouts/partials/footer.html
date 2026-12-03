@@ -1,0 +1,16 @@
+<footer class="site-footer">
+  <div class="container">
+    {{ with .Params.footer_social }}
+      <nav class="site-footer-social" aria-label="社交链接">
+        {{ range . }}
+          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+            <img src="{{ .icon | relURL }}" alt="{{ .label }}" width="28" height="28">
+          </a>
+        {{ end }}
+      </nav>
+    {{ end }}
+    <p class="site-footer-copyright">
+      © {{ now.Year }} <a href="https://github.com/artstur" target="_blank" rel="noopener noreferrer">ArtStur Associates</a>. All Rights Reserved.
+    </p>
+  </div>
+</footer>

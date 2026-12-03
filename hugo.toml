@@ -1,0 +1,9 @@
+baseURL = "https://wenhao.sh/"
+locale = "zh-cn"
+title = "Wenhao | Curious by Nature. Solver by Choice."
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  slogan = "Curious by Nature. Solver by Choice."
+  favicon = "images/favicon.svg"
+  description = "工作方式：AI 协作与团队协作。"

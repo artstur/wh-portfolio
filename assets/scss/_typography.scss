@@ -1,0 +1,20 @@
+body {
+  font-family: $body-font;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  color: $text-color-dark;
+  font-family: $heading-font;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.site-label {
+  color: $muted-color;
+  font-family: $mono-font;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+}

@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ $copy := hugo.Data.archive.copy.notFound }}
+<section class="section cc-utility">
+  <h1 class="h2">{{ $copy.heading }}</h1>
+  <p>{{ $copy.body }}</p>
+  <a class="pill-link" href="{{ (site.GetPage "/approach").RelPermalink }}"><span class="pill-text">返回我的工作方式</span></a>
+</section>
+{{ end }}

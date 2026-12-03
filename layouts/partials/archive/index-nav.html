@@ -1,0 +1,12 @@
+{{ $showStory := eq . "storia" }}
+{{ $approach := site.GetPage "/approach" }}
+{{ $story := site.GetPage "/story" }}
+<div class="index-nav" role="navigation" aria-label="{{ $approach.Title }} / {{ $story.Title }}">
+  <a class="index-link{{ if not $showStory }} is-current{{ end }}" href="{{ $approach.RelPermalink }}"{{ if not $showStory }} aria-current="page"{{ end }}>
+    <span class="index-no" aria-hidden="true">01</span><span>{{ $approach.Title }}</span>
+  </a>
+  <span class="index-sep" aria-hidden="true">/</span>
+  <a class="index-link{{ if $showStory }} is-current{{ end }}" href="{{ $story.RelPermalink }}"{{ if $showStory }} aria-current="page"{{ end }}>
+    <span class="index-no" aria-hidden="true">02</span><span>{{ $story.Title }}</span>
+  </a>
+</div>

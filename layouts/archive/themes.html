@@ -1,0 +1,43 @@
+{{ define "main" }}
+  {{ $archive := hugo.Data.archive }}
+  {{ $openLabel := $archive.copy.hub.openLabel }}
+  <section class="section cc-temi{{ if $archive.motion.cardSheen }} sheen-on{{ end }}" aria-label="{{ .Title }}">
+    <div class="temi-slider_wrap">
+      <div id="theme-cards" class="temi-slider" role="list">
+        {{ range .RegularPages.ByWeight }}
+          <div class="card-component" role="listitem">
+            <a class="card-item" href="{{ .RelPermalink }}" aria-label="{{ $openLabel }} {{ .Title }}" draggable="false">
+              <div class="card-inner">
+                {{ with .Params.image }}
+                  <div class="card-image">
+                    <div class="card-image-clip"{{ if $archive.motion.cardParallax }} data-parallax{{ end }}>
+                      <img src="{{ . | relURL }}" alt="" loading="eager" draggable="false">
+                    </div>
+                  </div>
+                {{ end }}
+                <div class="card-content">
+                  <div class="card-content_top">
+                    <div class="card-top_text">
+                      <p class="paragraph-lg">{{ $openLabel }}</p>
+                    </div>
+                    <div class="card-icon" aria-hidden="true">
+                      <div class="card-icon-wrap">{{ partial "archive/icon.html" "right" }}</div>
+                      <div class="card-icon-wrap is-clone">{{ partial "archive/icon.html" "right" }}</div>
+                    </div>
+                  </div>
+                  <div class="card-content_btm">
+                    <h2>{{ .Title }}</h2>
+                    {{ with .Description }}<p class="paragraph-lg card-desc">{{ . }}</p>{{ end }}
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{ with resources.Get "js/archive-themes.js" | minify | fingerprint }}
+    <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,43 @@
+.site-page {
+  max-width: 940px;
+  padding-block: clamp(42px, 6vw, 84px) clamp(64px, 9vw, 120px);
+}
+
+.site-page-back {
+  margin-bottom: 20px;
+}
+
+.site-page-header {
+  padding-bottom: 24px;
+  border-bottom: 1px solid $line-color;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: -0.035em;
+  }
+
+  p {
+    margin: 12px 0 0;
+  }
+
+  .site-label {
+    margin: 0 0 10px;
+  }
+}
+
+.site-page-content {
+  max-width: 43rem;
+  padding-top: 28px;
+  overflow-wrap: anywhere;
+  line-height: 1.85;
+
+  h2 {
+    margin: 36px 0 14px;
+    font-size: clamp(1.3rem, 3vw, 1.65rem);
+  }
+
+  p {
+    margin: 0 0 1em;
+  }
+}

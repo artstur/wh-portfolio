@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{ $approach := site.GetPage "/approach" }}
+{{ $story := site.GetPage "/story" }}
+
+<section class="section cc-cover" data-archive-cover>
+  <div class="cover-landscape" aria-hidden="true">
+    <img src="{{ hugo.Data.archive.cover.background | relURL }}" width="1536" height="1024" alt="" fetchpriority="high">
+  </div>
+
+  <div class="cover-content">
+    <h1 class="cover-title" lang="en">{{ site.Params.slogan }}</h1>
+    <nav class="cover-index" aria-label="{{ $approach.Title }} / {{ $story.Title }}">
+      <a class="cover-index-row" href="{{ $approach.RelPermalink }}">
+        <span class="cover-index-no" aria-hidden="true">01</span>
+        <span class="cover-index-label">{{ $approach.Title }}</span>
+        <span class="cover-index-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="cover-index-row" href="{{ $story.RelPermalink }}">
+        <span class="cover-index-no" aria-hidden="true">02</span>
+        <span class="cover-index-label">{{ $story.Title }}</span>
+        <span class="cover-index-arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </div>
+</section>
+
+{{ with resources.Get "js/archive-cover.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}
+{{ end }}
