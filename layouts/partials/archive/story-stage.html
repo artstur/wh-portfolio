@@ -6,18 +6,19 @@
 <div class="storia-stage_inner{{ if $archive.motion.stageStagger }} is-in{{ end }}"{{ if $showDate }} data-story-date="{{ $date }}"{{ end }}>
   <div class="stage-text">
     <p class="stage-eyebrow stage-block" style="--i: 0">{{ if $showDate }}{{ $date }} {{ end }}<span class="stage-ordinal">{{ if $showDate }}— {{ end }}No. {{ $ordinal }}</span></p>
-    <h1 class="stage-title stage-block" style="--i: 1">{{ $event.Title }}</h1>
+    <h2 class="stage-title stage-block" id="story-title-{{ $event.File.ContentBaseName }}" style="--i: 1">{{ $event.Title }}</h2>
     {{ with $event.Params.category }}
       <p class="stage-cat stage-block" style="--i: 2">{{ with site.GetPage (printf "/category/%s" .) }}{{ .Title }}{{ else }}{{ $event.Params.category }}{{ end }}</p>
     {{ end }}
-    <p class="stage-cta stage-block" style="--i: 3">
-      <a class="pill-link" href="{{ $event.RelPermalink }}">
-        <span class="pill-text">{{ $archive.copy.storia.discoverLabel }}</span>
-      </a>
-    </p>
+    {{ with $event.Description }}
+      <p class="stage-description stage-block" style="--i: 3">{{ . }}</p>
+    {{ end }}
+    {{ with $event.Content }}
+      <div class="stage-detail stage-block" style="--i: 4">{{ . }}</div>
+    {{ end }}
   </div>
   {{ with $event.Params.image }}
-    <figure class="stage-plate stage-block" style="--i: 4">
+    <figure class="stage-plate stage-block" style="--i: 5">
       <img src="{{ .src | relURL }}" alt="{{ .alt }}" draggable="false">
       <figcaption>图版 {{ $ordinal }} — {{ $event.Params.year }}</figcaption>
     </figure>
