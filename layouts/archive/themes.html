@@ -1,43 +1,31 @@
 {{ define "main" }}
-  {{ $archive := hugo.Data.archive }}
-  {{ $openLabel := $archive.copy.hub.openLabel }}
-  <section class="section cc-temi{{ if $archive.motion.cardSheen }} sheen-on{{ end }}" aria-label="{{ .Title }}">
-    <div class="temi-slider_wrap">
-      <div id="theme-cards" class="temi-slider" role="list">
-        {{ range .RegularPages.ByWeight }}
-          <div class="card-component" role="listitem">
-            <a class="card-item" href="{{ .RelPermalink }}" aria-label="{{ $openLabel }} {{ .Title }}" draggable="false">
-              <div class="card-inner">
-                {{ with .Params.image }}
-                  <div class="card-image">
-                    <div class="card-image-clip"{{ if $archive.motion.cardParallax }} data-parallax{{ end }}>
-                      <img src="{{ . | relURL }}" alt="" loading="eager" draggable="false">
-                    </div>
-                  </div>
-                {{ end }}
-                <div class="card-content">
-                  <div class="card-content_top">
-                    <div class="card-top_text">
-                      <p class="paragraph-lg">{{ $openLabel }}</p>
-                    </div>
-                    <div class="card-icon" aria-hidden="true">
-                      <div class="card-icon-wrap">{{ partial "archive/icon.html" "right" }}</div>
-                      <div class="card-icon-wrap is-clone">{{ partial "archive/icon.html" "right" }}</div>
-                    </div>
-                  </div>
-                  <div class="card-content_btm">
-                    <h2>{{ .Title }}</h2>
-                    {{ with .Description }}<p class="paragraph-lg card-desc">{{ . }}</p>{{ end }}
-                  </div>
-                </div>
+  {{ $pages := .RegularPages.ByWeight }}
+  <section class="section cc-temi approach-index" aria-labelledby="approach-title">
+    <div class="approach-index_inner">
+      <header class="approach-index_header">
+        <div>
+          <p class="eyebrow approach-index_eyebrow">Approach</p>
+          <h1 id="approach-title">{{ .Title }}</h1>
+        </div>
+        <p class="approach-index_count">{{ printf "%02d" (len $pages) }} 篇文章</p>
+      </header>
+      <div class="approach-list" role="list">
+        {{ range $index, $page := $pages }}
+          <article class="approach-entry" role="listitem">
+            <a class="approach-entry_link" href="{{ .RelPermalink }}" aria-label="阅读：{{ .Title }}">
+              <span class="approach-entry_number" aria-hidden="true">{{ printf "%02d" (add $index 1) }}</span>
+              <div class="approach-entry_body">
+                <h2>{{ .Title }}</h2>
+                {{ with .Description }}<p class="approach-entry_description">{{ . }}</p>{{ end }}
               </div>
+              <span class="approach-entry_action" aria-hidden="true">
+                <span class="approach-entry_action-label">阅读文章</span>
+                <span class="approach-entry_icon">{{ partial "archive/icon.html" "right" }}</span>
+              </span>
             </a>
-          </div>
+          </article>
         {{ end }}
       </div>
     </div>
   </section>
-  {{ with resources.Get "js/archive-themes.js" | minify | fingerprint }}
-    <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
-  {{ end }}
 {{ end }}
