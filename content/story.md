@@ -1,5 +1,6 @@
 {
-  "title": "我的工作经历",
+  "title": "我的职业经历",
+  "linkTitle": "经历",
   "type": "archive",
   "layout": "story",
   "slug": "timeline",

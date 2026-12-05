@@ -1,7 +1,7 @@
 {{ define "main" }}
   {{ $page := . }}
   {{ $timeline := site.GetPage "/story" }}
-  {{ $events := sort (where site.RegularPages "Type" "event") "Params.year" }}
+  {{ $events := sort (where site.RegularPages "Type" "event") "Params.year" "desc" }}
   {{ $index := -1 }}
   {{ range $i, $event := $events }}
     {{ if eq $event.RelPermalink $page.RelPermalink }}{{ $index = $i }}{{ end }}

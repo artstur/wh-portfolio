@@ -1,55 +1,32 @@
 {{ define "main" }}
-  {{ $events := sort (where site.RegularPages "Type" "event") "Params.year" }}
-  {{ $archive := hugo.Data.archive }}
-  {{ $copy := $archive.copy.storia }}
+  {{ $events := sort (where site.RegularPages "Type" "event") "Params.year" "desc" }}
+  {{ $copy := hugo.Data.archive.copy.storia }}
   {{ $count := len $events }}
   {{ if $count }}
-    <section class="section cc-storia{{ if $archive.motion.spineGlint }} glint-on{{ end }}" data-story data-dot-pulse="{{ $archive.motion.dotPulse }}" style="touch-action: pinch-zoom">
-      <div class="storia-axis" aria-hidden="true"></div>
-      <div class="storia-rail" aria-hidden="true">
-        {{ range $index, $event := $events }}
-          <div class="spine_item{{ if eq $index 0 }} current{{ if $archive.motion.dotPulse }} tick-pulse{{ end }}{{ end }}{{ if le $index 2 }} is-near{{ end }}" data-story-key="{{ $event.File.ContentBaseName }}" style="top: {{ mul $index 84 }}px">
-            <span class="spine_tick"></span>
-            <span class="spine_meta">
-              <span class="spine_year">{{ $event.Params.year }}</span>
-              {{ if ne (string $event.Params.year) $event.Title }}
-                <span class="spine_title"{{ if eq $index 0 }} hidden{{ end }}>{{ $event.Title }}</span>
-              {{ end }}
-            </span>
-          </div>
-        {{ end }}
-      </div>
-      <div class="storia-leadline" aria-hidden="true"></div>
-      <div class="storia-steppers" role="group" aria-label="{{ $copy.regionAria }}" tabindex="0">
-        <button class="pill-circle" type="button" data-story-step="-1" aria-label="{{ $copy.prevAria }}" aria-controls="story-stage" aria-disabled="true">
-          {{ partial "archive/icon.html" "up" }}
-        </button>
-        <button class="pill-circle" type="button" data-story-step="1" aria-label="{{ $copy.nextAria }}" aria-controls="story-stage" aria-disabled="{{ eq $count 1 }}">
-          {{ partial "archive/icon.html" "down" }}
-        </button>
-      </div>
-      <div class="storia-stage" id="story-stage">
-        {{ partial "archive/story-stage.html" (dict "event" (index $events 0) "index" 0 "count" $count) }}
-      </div>
-      {{ range $index, $event := after 1 $events }}
-        <template data-story-event>
-          {{ partial "archive/story-stage.html" (dict "event" $event "index" (add $index 1) "count" $count) }}
-        </template>
-      {{ end }}
-      <span role="status" aria-atomic="true" data-story-status style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap"></span>
-      <div class="storia-controls" role="group" aria-label="{{ $copy.regionAria }}">
-        <button class="pill-link cc-storia" type="button" data-story-step="-1" aria-label="{{ $copy.prevAria }}" aria-controls="story-stage" aria-disabled="true">
-          <span class="pill-text">
-            {{ partial "archive/icon.html" "left" }}
-            <span>{{ $copy.prevLabel }}</span>
-          </span>
-        </button>
-        <button class="pill-link cc-storia" type="button" data-story-step="1" aria-label="{{ $copy.nextAria }}" aria-controls="story-stage" aria-disabled="{{ eq $count 1 }}">
-          <span class="pill-text">
-            <span>{{ $copy.nextLabel }}</span>
-            {{ partial "archive/icon.html" "right" }}
-          </span>
-        </button>
+    <section class="section cc-storia" data-story>
+      <div class="storia-layout">
+        <aside class="storia-sidebar">
+          <h1 class="storia-heading">{{ .Title }}</h1>
+          <nav class="storia-nav" aria-label="{{ $copy.regionAria }}">
+            {{ range $index, $event := $events }}
+              {{ $key := $event.File.ContentBaseName }}
+              <a class="storia-nav-link" href="#{{ $key }}" data-story-key="{{ $key }}"{{ if eq $index 0 }} aria-current="true"{{ end }}>
+                <span class="storia-nav-year">{{ $event.Params.year }}</span>
+                {{ if ne (string $event.Params.year) $event.Title }}
+                  <span class="storia-nav-title">{{ $event.Title }}</span>
+                {{ end }}
+              </a>
+            {{ end }}
+          </nav>
+        </aside>
+        <div class="storia-entries">
+          {{ range $index, $event := $events }}
+            {{ $key := $event.File.ContentBaseName }}
+            <article class="storia-entry" id="{{ $key }}" data-story-entry aria-labelledby="story-title-{{ $key }}">
+              {{ partial "archive/story-stage.html" (dict "event" $event "index" $index "count" $count) }}
+            </article>
+          {{ end }}
+        </div>
       </div>
     </section>
     {{ if gt $count 1 }}

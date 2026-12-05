@@ -1,9 +1,20 @@
 {{ $contact := site.GetPage "/contact" }}
+{{ $approach := site.GetPage "/approach" }}
+{{ $story := site.GetPage "/story" }}
+{{ $onApproach := or (eq .RelPermalink $approach.RelPermalink) (.IsDescendant $approach) }}
+{{ $onStory := or (eq .RelPermalink $story.RelPermalink) (.IsDescendant $story) (eq .Type "event") }}
 <header class="site-header">
-  {{ if not .IsHome }}
-  <a class="site-header-slogan" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Params.slogan }} — 返回首页"><span lang="en">{{ site.Params.slogan }}</span></a>
-  {{ end }}
+  <a class="site-header-brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} — 返回首页">
+    <span class="site-header-brand-full">Wenhao</span>
+    <span class="site-header-brand-short" aria-hidden="true">WH</span>
+  </a>
+  <nav class="site-header-nav" aria-label="主导航">
+    <a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>首页</a>
+    <a href="{{ $approach.RelPermalink }}"{{ if $onApproach }} aria-current="page"{{ end }}>{{ $approach.LinkTitle }}</a>
+    <a href="{{ $story.RelPermalink }}"{{ if $onStory }} aria-current="page"{{ end }}>{{ $story.LinkTitle }}</a>
+  </nav>
   <a class="site-header-contact" href="{{ $contact.RelPermalink }}"{{ if eq .RelPermalink $contact.RelPermalink }} aria-current="page"{{ end }}>
-    <span>{{ $contact.LinkTitle }}</span>{{ partial "archive/icon.html" "right" }}
+    <span class="site-header-contact-full">{{ $contact.LinkTitle }}</span>
+    <span class="site-header-contact-short" aria-hidden="true">联系</span>
   </a>
 </header>
