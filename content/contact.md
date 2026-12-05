@@ -1,5 +1,6 @@
 ---
 title: "Contact"
+layout: "contact"
 linkTitle: "与我联系"
 description: "Wenhao 的联系方式。"
 footer_social:

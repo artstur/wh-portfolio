@@ -41,6 +41,13 @@ a {
   min-height: calc(100vh - 2 * var(--frame-gutter));
   min-height: calc(100svh - 2 * var(--frame-gutter));
   margin: var(--frame-gutter);
+  padding-top: 72px;
+}
+
+@media (max-width: 767px) {
+  .site-frame {
+    padding-top: 64px;
+  }
 }
 
 main {

@@ -1,0 +1,15 @@
+{{ define "main" }}
+<article class="container site-page contact-page">
+  <a class="text-link site-page-back" href="{{ site.Home.RelPermalink }}"><span aria-hidden="true">←</span> 返回首页</a>
+  <div class="contact-layout">
+    <header class="site-page-header">
+      <p class="contact-eyebrow">Get in touch</p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="contact-lede">{{ . }}</p>{{ end }}
+    </header>
+    {{ with .Content }}
+      <div class="site-page-content">{{ . }}</div>
+    {{ end }}
+  </div>
+</article>
+{{ end }}
