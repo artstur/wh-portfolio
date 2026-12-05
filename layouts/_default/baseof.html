@@ -14,7 +14,7 @@
     {{ end }}
     {{ partial "site-header.html" . }}
     {{ if $archivePage }}
-      {{ if and (ne $archivePage "cover") (ne $archivePage "storia") }}
+      {{ if and (ne $archivePage "cover") (ne $archivePage "storia") (ne $archivePage "temi") }}
         {{ partial "archive/bottom-nav.html" (dict "page" $archivePage "context" .) }}
       {{ end }}
     {{ else }}
