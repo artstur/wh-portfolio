@@ -10,6 +10,26 @@
     U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
     U+2215, U+FEFF, U+FFFD;
 }
+body:not([data-page="cover"]) > .site-header {
+  --header-ink: #26221c;
+  position: fixed;
+  z-index: 998;
+  inset: 0 0 auto;
+  min-height: 72px;
+  background: color-mix(in srgb, #f2ecdf 88%, transparent);
+  border-bottom-color: #26221c1f;
+}
+body:not([data-page="cover"]) > .site-header a {
+  color: var(--header-ink);
+}
+body:not([data-page="cover"]) > .site-header .site-header-nav a {
+  color: #62594b;
+}
+body:not([data-page="cover"]) > .site-header .site-header-nav a:hover,
+body:not([data-page="cover"]) > .site-header .site-header-nav a:focus-visible,
+body:not([data-page="cover"]) > .site-header .site-header-nav a[aria-current="page"] {
+  color: var(--header-ink);
+}
 .site-header {
   --header-ink: #171411;
   display: grid;
@@ -157,6 +177,15 @@ body[data-page="cover"] .site-header-nav a[aria-current="page"] {
   .site-header-contact {
     font-size: 0.72rem;
     letter-spacing: 0;
+  }
+  body:not([data-page="cover"]) > .site-header {
+    min-height: 64px;
+  }
+  body:not([data-page="cover"]) .site-header-nav a:first-child {
+    display: none;
+  }
+  body:not([data-page="cover"]) .site-header-nav {
+    gap: clamp(18px, 6vw, 28px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

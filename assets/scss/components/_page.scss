@@ -1,3 +1,86 @@
+.site-page.contact-page {
+  max-width: 1120px;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(48px, 8vw, 112px);
+  align-items: start;
+  margin-top: clamp(48px, 8vh, 88px);
+}
+
+.contact-page .site-page-header {
+  padding: 0;
+  border: 0;
+}
+
+.contact-eyebrow {
+  margin: 0 0 18px;
+  color: $primary-color;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.contact-page .site-page-header h1 {
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1.05;
+}
+
+.contact-lede {
+  max-width: 24rem;
+  margin: 24px 0 0;
+  color: $muted-color;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.contact-page .site-page-content {
+  max-width: none;
+  padding: 0;
+  line-height: 1.7;
+
+  p {
+    margin: 0;
+    padding: 26px 0;
+    border-bottom: 1px solid $line-color;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+
+    &:first-child {
+      border-top: 1px solid $line-color;
+    }
+  }
+
+  a {
+    color: $text-color-dark;
+    font-weight: 500;
+    text-decoration-color: rgba($primary-color, 0.55);
+    text-decoration-thickness: 1px;
+
+    &:hover,
+    &:focus-visible {
+      color: $primary-color;
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .contact-layout {
+    display: block;
+    margin-top: 40px;
+  }
+
+  .contact-page .site-page-header {
+    margin-bottom: 40px;
+  }
+
+  .contact-page .site-page-header h1 {
+    font-size: clamp(2.8rem, 15vw, 4rem);
+  }
+}
+
 .site-page {
   max-width: 940px;
   padding-block: clamp(42px, 6vw, 84px) clamp(64px, 9vw, 120px);

@@ -2,6 +2,8 @@
 {{ $mesh := $archive.mesh }}
 {{ if in (slice "approach" "event") .Params.archive_page }}
   {{ $mesh = $archive.meshArticle }}
+{{ else if in (slice "temi" "storia") .Params.archive_page }}
+  {{ $mesh = merge $mesh (dict "opacity" 0.28) }}
 {{ end }}
 {{ with $mesh.blobs }}
   {{ $gradients := slice }}

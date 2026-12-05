@@ -4,7 +4,7 @@
       <nav class="site-footer-social" aria-label="社交链接">
         {{ range . }}
           <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
-            <img src="{{ .icon | relURL }}" alt="{{ .label }}" width="28" height="28">
+            <span>{{ .label }}</span><span aria-hidden="true">↗</span>
           </a>
         {{ end }}
       </nav>

@@ -18,6 +18,11 @@
                 <h2>{{ .Title }}</h2>
                 {{ with .Description }}<p class="approach-entry_description">{{ . }}</p>{{ end }}
               </div>
+              {{ with .Params.image }}
+                <span class="approach-entry_media" aria-hidden="true">
+                  <img src="{{ . | relURL }}" alt="" width="320" height="240" loading="lazy">
+                </span>
+              {{ end }}
               <span class="approach-entry_action" aria-hidden="true">
                 <span class="approach-entry_action-label">阅读文章</span>
                 <span class="approach-entry_icon">{{ partial "archive/icon.html" "right" }}</span>
